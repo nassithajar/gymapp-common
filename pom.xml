@@ -4,7 +4,7 @@
 
   <groupId>com.github.rbryand</groupId>
   <artifactId>app-common</artifactId>
-  <version>2.0.0</version>
+  <version>3.0.0</version>
   <packaging>jar</packaging>
 
   <name>app-common</name>
@@ -32,4 +32,28 @@
       <scope>compile</scope>
     </dependency>
   </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>3.10.3</version>
+          <configuration>
+            <java>
+              <palantirJavaFormat>
+                <version>2.39.0</version>
+                <style>PALANTIR</style>
+                <formatJavadoc>false</formatJavadoc>
+              </palantirJavaFormat>
+              <licenseHeader>
+                <file>${project.basedir}/license-header</file>
+              </licenseHeader>
+            </java>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
 </project>
